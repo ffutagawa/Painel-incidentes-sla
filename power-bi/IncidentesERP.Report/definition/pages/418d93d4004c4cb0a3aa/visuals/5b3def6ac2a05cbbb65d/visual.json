@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "5b3def6ac2a05cbbb65d",
+  "position": {
+    "x": 24,
+    "y": 188,
+    "z": 0,
+    "width": 302,
+    "height": 101
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incidentes"
+                    }
+                  },
+                  "Property": "Incidentes resolvidos"
+                }
+              },
+              "queryRef": "Incidentes.Incidentes resolvidos",
+              "nativeQueryRef": "Incidentes resolvidos"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

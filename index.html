@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Painel demonstrativo de incidentes, SLA e restauração de serviços de ERP, por Fabrício Futagawa.">
+  <meta name="theme-color" content="#101d34">
+  <title>Incidentes e SLA de ERP | Fabrício Futagawa</title>
+  <link rel="stylesheet" href="painel.css">
+  <script defer src="dados/incidentes.js"></script>
+  <script defer src="painel.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <a class="breadcrumb" href="https://ffutagawa.github.io/Portifolio-BPMN-Bizagi/">Portfólio de Fabrício Futagawa</a>
+      <div class="hero-body">
+        <div><p class="eyebrow">GOVERNANÇA DE SERVIÇOS DE TI</p>
+          <h1>Incidentes e SLA de ERP</h1>
+          <p>Acompanhe o cumprimento de prazos e investigue onde a sustentação precisa agir.</p></div>
+        <div class="hero-label"><strong>Estudo demonstrativo</strong><span>Dados fictícios · Ago–Out 2026</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Ative o JavaScript para explorar a base. O CSV continua disponível para download.</noscript>
+    <section class="filters" aria-labelledby="filter-title">
+      <div><h2 id="filter-title">Filtros</h2><p>Combine os recortes do painel.</p></div>
+      <label>Mês de resolução<select id="month"><option value="">Todos os meses</option></select></label>
+      <label>Módulo do ERP<select id="module"><option value="">Todos os módulos</option></select></label>
+      <label>Prioridade<select id="priority"><option value="">Todas as prioridades</option></select></label>
+      <button type="button" id="reset">Limpar filtros</button>
+    </section>
+    <section class="kpis" aria-label="Indicadores de incidentes">
+      <div class="kpi"><h2>Incidentes resolvidos</h2><output id="total">—</output><p id="total-note"></p></div>
+      <div class="kpi accent"><h2>Dentro do SLA</h2><output id="sla">—</output><p id="sla-note"></p></div>
+      <div class="kpi"><h2>Restauração média</h2><output id="restore">—</output><p id="restore-note"></p></div>
+      <div class="kpi"><h2>Reabertura em 7 dias</h2><output id="reopen">—</output><p id="reopen-note"></p></div>
+    </section>
+    <div class="charts">
+      <section class="panel" aria-labelledby="monthly-title"><h2 id="monthly-title">Cumprimento de SLA por mês</h2><p class="subtitle">Percentual dos incidentes resolvidos no prazo</p><div id="monthly" class="chart-list"></div></section>
+      <section class="panel" aria-labelledby="late-title"><h2 id="late-title">Atrasos por módulo</h2><p class="subtitle">Volume de atrasos e proporção dentro de cada módulo</p><div id="late" class="chart-list"></div></section>
+    </div>
+    <section class="insight" aria-labelledby="insight-title">
+      <div><p class="eyebrow">LEITURA DO RECORTE</p><h2 id="insight-title">Onde investigar</h2></div>
+      <p id="insight-text" aria-live="polite"></p>
+    </section>
+    <section class="panel detail" aria-labelledby="detail-title">
+      <div class="detail-header">
+        <div><h2 id="detail-title">Incidentes do recorte</h2><p class="subtitle">Consulte o prazo, o tempo de restauração e as reaberturas por ticket.</p></div>
+        <div class="detail-actions"><label class="check"><input type="checkbox" id="late-only"> Apenas atrasados</label><a class="button" href="dados/incidentes.csv" download>Baixar base CSV</a></div>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de incidentes">
+        <table>
+          <thead><tr><th scope="col">Ticket</th><th scope="col">Mês</th><th scope="col">Módulo</th><th scope="col">Categoria</th><th scope="col">Prioridade</th><th scope="col">Nível</th><th scope="col">Prazo</th><th scope="col">Restauração</th><th scope="col">SLA</th><th scope="col">Reaberto</th></tr></thead>
+          <tbody id="detail-rows"></tbody>
+        </table>
+      </div>
+      <div class="pagination"><span id="row-count" aria-live="polite"></span><div><button type="button" id="prev">Anterior</button> <button type="button" id="next">Próxima</button></div></div>
+    </section>
+    <details class="panel methods">
+      <summary>Como os indicadores foram calculados</summary>
+      <dl>
+        <dt>População</dt><dd>Incidentes resolvidos no mês, todos com SLA aplicável e janela completa de sete dias para observar reabertura. Cada linha representa um ticket.</dd>
+        <dt>Cumprimento de SLA</dt><dd>Incidentes resolvidos no prazo ÷ incidentes resolvidos. O prazo é definido por prioridade e medido em minutos corridos, sem pausas neste exercício.</dd>
+        <dt>Restauração</dt><dd>Média e mediana dos minutos entre abertura e restauração. Nesta simulação, o momento da restauração marca a resolução do ticket.</dd>
+        <dt>Reabertura em sete dias</dt><dd>Incidentes reabertos em até sete dias ÷ incidentes resolvidos com janela completa. A simulação garante que toda a coorte foi observada.</dd>
+      </dl>
+      <p><a href="https://ffutagawa.github.io/Portifolio-BPMN-Bizagi/gestao-de-incidentes/">Consultar o fluxo BPMN de gestão de incidentes</a></p>
+    </details>
+  </main>
+  <footer><div class="wrap"><strong>Fabrício Futagawa</strong><span>Governança de TI · Processos · ITSM</span></div></footer>
+</body>
+</html>

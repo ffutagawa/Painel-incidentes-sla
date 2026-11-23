@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "IncidentesERP"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "34903858-4577-44e6-9b74-923cda46e674"
+  }
+}

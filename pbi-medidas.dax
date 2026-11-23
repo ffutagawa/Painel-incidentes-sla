@@ -1,0 +1,25 @@
+// Medidas da tabela Incidentes. Para copiar no Desktop, crie uma medida por vez.
+
+Incidentes resolvidos =
+    COUNTROWS ( Incidentes )
+
+No prazo =
+    COALESCE ( CALCULATE ( [Incidentes resolvidos], KEEPFILTERS ( Incidentes[Status do SLA] = "No prazo" ) ), 0 )
+
+Atrasados =
+    COALESCE ( CALCULATE ( [Incidentes resolvidos], KEEPFILTERS ( Incidentes[Status do SLA] = "Atrasado" ) ), 0 )
+
+Cumprimento do SLA =
+    DIVIDE ( [No prazo], [Incidentes resolvidos] )
+
+Restauração média (h) =
+    DIVIDE ( AVERAGE ( Incidentes[Restauração (min)] ), 60 )
+
+Restauração mediana (min) =
+    MEDIAN ( Incidentes[Restauração (min)] )
+
+Reaberturas em 7 dias =
+    SUM ( Incidentes[Reaberto em 7 dias] )
+
+Taxa de reabertura =
+    DIVIDE ( [Reaberturas em 7 dias], [Incidentes resolvidos] )

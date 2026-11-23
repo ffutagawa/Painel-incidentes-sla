@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "IncidentesERP"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "609428b9-25f8-5860-b269-d8f2948dc202"
+  }
+}

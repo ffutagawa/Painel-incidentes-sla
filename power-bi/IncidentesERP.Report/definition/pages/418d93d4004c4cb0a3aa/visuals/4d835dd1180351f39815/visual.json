@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "4d835dd1180351f39815",
+  "position": {
+    "x": 954,
+    "y": 188,
+    "z": 0,
+    "width": 302,
+    "height": 101
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incidentes"
+                    }
+                  },
+                  "Property": "Taxa de reabertura"
+                }
+              },
+              "queryRef": "Incidentes.Taxa de reabertura",
+              "nativeQueryRef": "Taxa de reabertura"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
