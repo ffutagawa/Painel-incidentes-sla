@@ -2,7 +2,7 @@
 
 **Fabrício Futagawa · Governança de TI e gestão de serviços**
 
-Este projeto analisa o desempenho da sustentação de um ERP fictício. A pergunta é quais módulos concentram os atrasos e quais etapas merecem investigação. O caso complementa o [fluxo BPMN de gestão de incidentes](https://ffutagawa.github.io/Portifolio-BPMN-Bizagi/gestao-de-incidentes/).
+Este projeto analisa o desempenho da sustentação de um ERP fictício. A pergunta é quais módulos concentram os atrasos e quais etapas merecem investigação. O caso complementa o [fluxo BPMN de gestão de incidentes](https://ffutagawa.github.io/Portfolio-BPMN-Bizagi/gestao-de-incidentes/).
 
 ![Resumo do SLA e dos atrasos por módulo](imagens/resumo-indicadores.png)
 
